@@ -24,6 +24,11 @@ public class OpenCommandConfig {
     public String consoleToken = "";
 
     /**
+     * 禁用 Token 鉴权（内部部署时使用，禁用后所有请求无需 Token）
+     */
+    public boolean disableTokenAuth = false;
+
+    /**
      * 验证码过期时间（单位秒）
      */
     public int codeExpirationTime_S = 60;

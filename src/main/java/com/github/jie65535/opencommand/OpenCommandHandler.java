@@ -93,13 +93,14 @@ public final class OpenCommandHandler implements Router {
                 return;
             }
 
-            // token is required
-            if (req.token == null || req.token.isEmpty()) {
+            // token is required unless auth is disabled for internal deployment
+            var authDisabled = config.disableTokenAuth;
+            if (!authDisabled && (req.token == null || req.token.isEmpty())) {
                 context.json(new JsonResponse(401, "Unauthorized"));
                 return;
             }
-            var isConsole = req.token.equals(config.consoleToken);
-            var client = data.getClientByToken(req.token);
+            var isConsole = authDisabled || req.token.equals(config.consoleToken);
+            var client = authDisabled ? null : data.getClientByToken(req.token);
             if (!isConsole && client == null) {
                 context.json(new JsonResponse(401, "Unauthorized"));
                 return;
