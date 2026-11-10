@@ -18,7 +18,8 @@ dependencies {
 }
 
 jar {
-    jar.baseName = 'opencommand'
+    archiveBaseName = 'opencommand'
+    archiveVersion = ''
 
-    destinationDir = file(".")
+    destinationDirectory = file(".")
 }
